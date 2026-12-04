@@ -98,6 +98,48 @@ tr:last-child td { border-bottom: 0; }
 
 .rodape { text-align: center; color: var(--tinta-2); font-size: 14px; padding: 8px 0 24px; }
 
+
+/* passo 6: campo a campo */
+ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: grid; gap: 14px; }
+.campo { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; background: var(--fundo); border-radius: 18px; padding: 16px; margin: 0 !important; }
+.campo-img img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--linha); background: #fff; }
+.campo-txt { max-width: 68ch; }
+.campo-txt h3 { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; font-size: 18px; }
+.bola { width: 28px; height: 28px; border-radius: 50%; background: var(--roxo); color: #fff; display: inline-grid; place-items: center; font-size: 14px; font-weight: 700; flex: none; }
+.campo-txt p { font-size: 15.5px; margin: 0 0 8px; }
+.ex { display: block; font-style: normal; background: var(--papel); border-left: 3px solid var(--roxo); border-radius: 4px 8px 8px 4px; padding: 6px 10px; margin-top: 6px; font-size: 14.5px; }
+.erro { color: #8a5a00; font-size: 14.5px !important; }
+/* simulador */
+.simulador { background: var(--tinta); color: #fff; border-radius: 22px; padding: clamp(18px, 3vw, 30px); margin-top: 22px; scroll-margin-top: 16px; }
+.sim-cab h3 { margin: 0 0 4px; font-size: 22px; }
+.sim-cab p { color: #c9cad3; margin: 0 0 18px; font-size: 15.5px; }
+.sim-cab a { color: #c9b8ff; }
+.sim-grade { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.sim-form { display: grid; gap: 12px; }
+.sim-form label { display: grid; gap: 5px; font-size: 14px; font-weight: 500; color: #e4e4ea; }
+.sim-form small { color: #9fa0ab; font-weight: 400; }
+.sim-form input, .sim-form textarea { font: 15px/1.45 var(--f); border: 1px solid #3a3b44; background: #22232a; color: #fff; border-radius: 10px; padding: 9px 11px; resize: vertical; }
+.sim-form input:focus, .sim-form textarea:focus { outline: 2px solid var(--roxo); border-color: transparent; }
+.sim-avisos:empty { display: none; }
+.sim-avisos { background: var(--amarelo-suave); color: var(--tinta); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.sim-avisos p { margin: 0 0 4px; } .sim-avisos p:last-child { margin: 0; }
+.sim-copiar { border: 0; background: #fff; color: var(--tinta); border-radius: 99px; padding: 11px 18px; font: 600 15px var(--f); cursor: pointer; justify-self: start; }
+.sim-copiar.feito { background: var(--verde); color: #fff; }
+.celular { background: #0b0b0e; border-radius: 34px; padding: 10px; position: sticky; top: 16px; }
+.cel-tela { background: #fff; color: var(--tinta); border-radius: 26px; padding: 16px 14px 18px; min-height: 520px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.35; }
+.cel-rot { font-size: 11px; color: var(--tinta-2); text-align: center; margin: 6px 0 2px; }
+.coment { display: flex; gap: 8px; align-items: flex-start; }
+.coment.resp { margin-left: 22px; }
+.av { width: 24px; height: 24px; border-radius: 50%; background: #e2d9f7; flex: none; }
+.av.voce { background: var(--roxo); }
+.msg { background: #efeff3; border-radius: 16px 16px 16px 5px; padding: 8px 11px; max-width: 88%; overflow-wrap: anywhere; }
+.msg-bt { border: 1px solid #d9d9e0; border-radius: 10px; padding: 7px; text-align: center; font-weight: 600; color: #3a66d6; max-width: 88%; }
+.msg-bt.link::after { content: ' ↗'; }
+.cel-toque { align-self: flex-end; background: var(--roxo-suave); border-radius: 99px; padding: 3px 10px; font-size: 12px; }
+.usar { margin-top: 12px; border: 1px solid var(--roxo); background: var(--papel); color: var(--roxo); border-radius: 99px; padding: 7px 14px; font: 600 14px var(--f); cursor: pointer; }
+.usar:hover { background: var(--roxo); color: #fff; }
+@media (max-width: 900px) { .campo, .sim-grade { grid-template-columns: 1fr; } .celular { position: static; max-width: 320px; } }
+
 @media (max-width: 900px) {
   .casca { grid-template-columns: 1fr; padding: 10px; }
   .lateral { position: static; max-height: none; }
@@ -233,24 +275,85 @@ tr:last-child td { border-bottom: 0; }
     <section class="bloco" id="p6">
       <span class="passo-num">6</span>
       <h2>Criar a primeira automação</h2>
-      <p class="tempo">10 minutos</p>
-      <p>No painel, vá em <b>Automações</b> e clique em <b>Nova automação</b>. O Claude dita os textos com você, e você cola.</p>
-      <figure><img src="img/painel-nova-automacao.png" alt="Formulário de nova automação no painel, com as três formas de entrega" loading="lazy"><figcaption>A tela de criar automação.</figcaption></figure>
-      <h3>Os campos</h3>
-      <ul>
-        <li><b>Palavra-chave</b>: curta, fácil de digitar e que ninguém escreve sem querer. GUIA, AULA, AGENDA. "Sim" e "quero" pegam comentário demais.</li>
-        <li><b>Respostas públicas</b>: de 3 a 6, todas diferentes. Resposta igual pra todo mundo parece robô (mesmo sendo 😅) e o Instagram não gosta.</li>
-        <li><b>Mensagem que entrega</b> e o <b>link</b>, com o texto do botão (até 20 caracteres).</li>
-      </ul>
-      <h3>Como a mensagem chega</h3>
-      <div class="tres">
-        <div class="melhor"><small>recomendado</small><b>Com botão de aceite</b>A pessoa recebe um convite com um botão. Tocou, recebe o link. Como ela interagiu, o Instagram entrega melhor.</div>
-        <div><b>Só para seguidores</b>Quem não segue recebe primeiro o pedido pra seguir, com um botão pra confirmar. Bom pra crescer.</div>
-        <div><b>Direto, sem botão</b>Manda o link de primeira. Mais simples, mas chega menos.</div>
+      <p class="tempo">10 minutos · campo por campo, na ordem da tela</p>
+      <p>No painel, clique em <b>Automações</b> no menu da esquerda e depois em <b>Nova automação</b>, lá em cima à direita. Vai abrir esta tela. Preencha de cima pra baixo, seguindo os blocos abaixo. 👇</p>
+      <div class="nota dica"><b>Atalho: monte os textos antes</b><p>Quer escrever com calma e ver como fica no celular? Use o <a href="#simulador">simulador aqui embaixo</a> e depois só cole no painel.</p></div>
+
+      <ol class="campos largo">
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-1-nome-palavra.png" alt="Campos Nome da automação e Palavra-chave no painel" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">1</span>Nome e palavra-chave</h3>
+            <p><b>Nome:</b> só você vê. Use a palavra + o que entrega, pra achar fácil depois. <i class="ex">GUIA | checklist de marmitas</i></p>
+            <p><b>Palavra-chave:</b> o que a pessoa vai comentar. Curta, fácil de digitar e que ninguém escreve sem querer. <i class="ex">guia</i></p>
+            <p class="erro">❌ Evite "sim", "quero" ou "eu": pegam comentário demais.</p></div>
+        </li>
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-2-respostas.png" alt="Campo Respostas públicas no comentário" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">2</span>Respostas públicas</h3>
+            <p>O que aparece respondendo o comentário, pra todo mundo ver. <b>Uma por linha, de 3 a 6, todas diferentes</b>: o painel sorteia.</p>
+            <p class="erro">❌ Resposta igual pra todo mundo parece robô (mesmo sendo 😅) e o Instagram não gosta.</p></div>
+        </li>
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-3-entrega.png" alt="Opções de como a mensagem chega" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">3</span>Como a mensagem chega</h3>
+            <p><b>Deixe em "Com botão de aceite".</b> A pessoa recebe um convite com um botão e só depois o link. Como ela tocou, o Instagram entrega melhor.</p>
+            <p><b>"Só para seguidores"</b> serve pra crescer: quem não segue recebe primeiro o pedido pra seguir. <b>"Direto"</b> manda o link de cara, mas chega menos.</p></div>
+        </li>
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-4-convite.png" alt="Campos Primeira mensagem e Texto do botão de aceite" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">4</span>O convite e o botão</h3>
+            <p><b>Primeira mensagem:</b> a que chega no direct com o botão. Pergunte, não entregue ainda. <i class="ex">Oi! Vi seu comentário 💜 Posso te mandar o guia por aqui?</i></p>
+            <p><b>Botão de aceite:</b> até 20 caracteres, dizendo o que ela ganha. <i class="ex">Quero o guia</i></p></div>
+        </li>
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-5-mensagem.png" alt="Campo Mensagem que entrega" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">5</span>A mensagem que entrega</h3>
+            <p>Chega depois do toque, junto com o link. Curta e com o próximo passo. <i class="ex">Aqui está! Salva pra consultar na hora de montar a semana.</i></p></div>
+        </li>
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-6-link.png" alt="Campos Link e Texto do botão do link" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">6</span>O link e o botão</h3>
+            <p><b>Link:</b> sempre começando com <span class="caminho">https://</span>. Teste ele no navegador antes.</p>
+            <p><b>Texto do botão:</b> até 20 caracteres, com verbo. <i class="ex">Abrir o guia</i></p></div>
+        </li>
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-7-botoes.png" alt="Botões Salvar desligada e Criar e ligar" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">7</span>Salvar desligada, conferir, ligar</h3>
+            <p>Clique em <b>Salvar desligada</b>. Na lista de Automações, releia tudo e só então ligue no botãozinho verde.</p>
+            <p class="erro">❌ Ligue <b>antes</b> de postar: o robô só responde comentários feitos depois que está ligado.</p></div>
+        </li>
+      </ol>
+
+      <div class="simulador largo" id="simulador">
+        <div class="sim-cab"><h3>Simulador: monte e veja como fica</h3><p>Escreva aqui, confira no celular ao lado e copie tudo pro painel. Ou comece de um <a href="#modelos">modelo pronto</a>.</p></div>
+        <div class="sim-grade">
+          <form class="sim-form" id="simForm" autocomplete="off">
+            <label>1. Palavra-chave<input name="palavra" value="guia" maxlength="30"></label>
+            <label>2. Respostas públicas <small>(uma por linha)</small><textarea name="publicas" rows="3">Te chamei no direct 💜
+Acabei de te mandar mensagem!
+Olha o direct, já te respondi</textarea></label>
+            <label>4. Primeira mensagem (convite)<textarea name="convite" rows="2">Oi! Vi seu comentário 💜 Posso te mandar o guia por aqui?</textarea></label>
+            <label>4. Botão de aceite <small data-conta="aceite"></small><input name="aceite" value="Quero o guia" maxlength="20"></label>
+            <label>5. Mensagem que entrega<textarea name="entrega" rows="2">Aqui está! Salva pra consultar na hora de montar a semana.</textarea></label>
+            <label>6. Texto do botão do link <small data-conta="botao"></small><input name="botao" value="Abrir o guia" maxlength="20"></label>
+            <div id="simAvisos" class="sim-avisos" aria-live="polite"></div>
+            <button type="button" class="sim-copiar" id="simCopiar">Copiar tudo pro painel</button>
+          </form>
+          <div class="celular" aria-label="Prévia no celular">
+            <div class="cel-tela">
+              <div class="cel-rot">no seu post</div>
+              <div class="coment"><span class="av"></span><div><b>@ana.cliente</b> <span id="pvPalavra"></span></div></div>
+              <div class="coment resp"><span class="av voce"></span><div><b>@voce</b> <span id="pvPublica"></span></div></div>
+              <div class="cel-rot">no direct da pessoa</div>
+              <div class="msg" id="pvConvite"></div>
+              <div class="msg-bt" id="pvAceite"></div>
+              <div class="cel-toque">ela toca 👆</div>
+              <div class="msg" id="pvEntrega"></div>
+              <div class="msg-bt link" id="pvBotao"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <p>Por que o botão existe? O Instagram só revela se a pessoa te segue depois que ela toca num botão ou manda mensagem. E mensagem que a pessoa aceitou tem muito mais chance de chegar.</p>
-      <div class="nota dica"><b>Salve desligada primeiro</b><p>Clique em <b>Salvar desligada</b>, releia tudo com calma e só então ligue no botãozinho da lista.</p></div>
-      <div class="nota cuidado"><b>Ligue antes de postar</b><p>O robô só responde comentários feitos depois que a automação está ligada. Se você postar antes, os primeiros comentários, que são os mais quentes, ficam sem resposta.</p></div>
     </section>
 
     <section class="bloco" id="p7">
@@ -284,19 +387,19 @@ tr:last-child td { border-bottom: 0; }
         <div class="modelo"><h3>Nutricionista</h3><dl>
           <dt>Palavra</dt><dd><span class="palavra">GUIA</span></dd>
           <dt>Convite</dt><dd>"Oi! Vi que você quer o guia 💚 Posso te mandar por aqui?" · botão: Quero o guia</dd>
-          <dt>Entrega</dt><dd>"Aqui está! Salva pra consultar na hora de montar a semana." · botão: Abrir o guia</dd></dl></div>
+          <dt>Entrega</dt><dd>"Aqui está! Salva pra consultar na hora de montar a semana." · botão: Abrir o guia</dd></dl><button type="button" class="usar" data-palavra="guia" data-publicas="Te chamei no direct 💚\nAcabei de te mandar mensagem!\nOlha o direct, já te respondi" data-convite="Oi! Vi que você quer o guia 💚 Posso te mandar por aqui?" data-aceite="Quero o guia" data-entrega="Aqui está! Salva pra consultar na hora de montar a semana." data-botao="Abrir o guia">Usar este modelo no simulador</button></div>
         <div class="modelo"><h3>Psicóloga</h3><dl>
           <dt>Palavra</dt><dd><span class="palavra">CONVERSA</span></dd>
           <dt>Convite</dt><dd>"Oi! Que bom que você chegou até aqui. Posso te enviar como funciona o atendimento?" · botão: Pode enviar</dd>
-          <dt>Entrega</dt><dd>"Aqui tem tudo explicado, com calma." · botão: Ler agora</dd></dl></div>
+          <dt>Entrega</dt><dd>"Aqui tem tudo explicado, com calma." · botão: Ler agora</dd></dl><button type="button" class="usar" data-palavra="conversa" data-publicas="Te respondi no direct 🤍\nMandei mensagem pra você\nDá uma olhada no direct" data-convite="Oi! Que bom que você chegou até aqui. Posso te enviar como funciona o atendimento?" data-aceite="Pode enviar" data-entrega="Aqui tem tudo explicado, com calma." data-botao="Ler agora">Usar este modelo no simulador</button></div>
         <div class="modelo"><h3>Médica ou clínica</h3><dl>
           <dt>Palavra</dt><dd><span class="palavra">AGENDA</span></dd>
           <dt>Convite</dt><dd>"Oi! Quer ver os horários disponíveis?" · botão: Ver horários</dd>
-          <dt>Entrega</dt><dd>"É só escolher o melhor dia pra você." · botão: Agendar</dd></dl></div>
+          <dt>Entrega</dt><dd>"É só escolher o melhor dia pra você." · botão: Agendar</dd></dl><button type="button" class="usar" data-palavra="agenda" data-publicas="Te chamei no direct\nMandei os horários por mensagem\nCorre no direct 😉" data-convite="Oi! Quer ver os horários disponíveis?" data-aceite="Ver horários" data-entrega="É só escolher o melhor dia pra você." data-botao="Agendar">Usar este modelo no simulador</button></div>
         <div class="modelo"><h3>Mentora ou infoprodutora</h3><dl>
           <dt>Palavra</dt><dd><span class="palavra">QUERO</span></dd>
           <dt>Convite</dt><dd>"Oi! Vi seu comentário 💜 Posso te mandar o link por aqui?" · botão: Quero receber</dd>
-          <dt>Entrega</dt><dd>"Prontinho, é só entrar." · botão: Entrar no grupo</dd></dl></div>
+          <dt>Entrega</dt><dd>"Prontinho, é só entrar." · botão: Entrar no grupo</dd></dl><button type="button" class="usar" data-palavra="quero" data-publicas="Te mandei no direct 💜\nJá te respondi por mensagem!\nOlha o direct 👀" data-convite="Oi! Vi seu comentário 💜 Posso te mandar o link por aqui?" data-aceite="Quero receber" data-entrega="Prontinho, é só entrar." data-botao="Entrar no grupo">Usar este modelo no simulador</button></div>
       </div>
       <h3>Pedidos prontos pro Claude</h3>
       <ul>
@@ -355,6 +458,37 @@ const links = [...document.querySelectorAll('.lateral nav a')];
 const alvo = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
 const io = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { links.forEach((a) => a.classList.remove('aqui')); alvo.get(i.target.id)?.classList.add('aqui'); } }), { rootMargin: '-30% 0px -60% 0px' });
 document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+
+// simulador do passo 6
+const sf = document.getElementById('simForm');
+if (sf) {
+  const v = (n) => sf.elements[n].value.trim();
+  const pv = (id, t) => { document.getElementById(id).textContent = t; };
+  const atualiza = () => {
+    const publicas = v('publicas').split('\n').map((x) => x.trim()).filter(Boolean);
+    pv('pvPalavra', v('palavra').toUpperCase() || 'GUIA'); pv('pvPublica', publicas[0] || '...');
+    pv('pvConvite', v('convite') || '...'); pv('pvAceite', v('aceite') || 'Botão'); pv('pvEntrega', v('entrega') || '...'); pv('pvBotao', v('botao') || 'Abrir');
+    sf.querySelector('[data-conta=aceite]').textContent = `(${v('aceite').length}/20)`; sf.querySelector('[data-conta=botao]').textContent = `(${v('botao').length}/20)`;
+    const avisos = [];
+    const p = v('palavra').toLowerCase();
+    if (['sim', 'quero', 'eu', 'eu quero', 'oi'].includes(p)) avisos.push('A palavra "' + p + '" aparece em muito comentário sem querer. Prefira algo como GUIA ou AULA.');
+    if (/\s/.test(p)) avisos.push('Palavra com espaço é mais difícil de acertar. Uma palavra só funciona melhor.');
+    if (publicas.length < 3) avisos.push('Escreva pelo menos 3 respostas públicas, uma por linha.');
+    if (new Set(publicas.map((x) => x.toLowerCase())).size < publicas.length) avisos.push('Tem resposta pública repetida. Deixe todas diferentes.');
+    if (v('convite') && v('entrega') && v('convite').toLowerCase() === v('entrega').toLowerCase()) avisos.push('O convite e a entrega estão iguais. O convite pergunta, a entrega entrega.');
+    document.getElementById('simAvisos').innerHTML = avisos.map((a) => '<p>⚠️ ' + a.replace(/[<>&]/g, '') + '</p>').join('');
+  };
+  sf.addEventListener('input', atualiza); atualiza();
+  document.getElementById('simCopiar').addEventListener('click', async (e) => {
+    const t = `Palavra-chave: ${v('palavra')}\n\nRespostas públicas:\n${v('publicas')}\n\nComo a mensagem chega: Com botão de aceite\n\nPrimeira mensagem: ${v('convite')}\nBotão de aceite: ${v('aceite')}\n\nMensagem que entrega: ${v('entrega')}\nTexto do botão do link: ${v('botao')}`;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copiado! Agora é colar no painel'; e.target.classList.add('feito'); setTimeout(() => { e.target.textContent = 'Copiar tudo pro painel'; e.target.classList.remove('feito'); }, 2500); }
+    catch { e.target.textContent = 'Não deu pra copiar, selecione manualmente'; }
+  });
+  document.querySelectorAll('.usar').forEach((b) => b.addEventListener('click', () => {
+    for (const n of ['palavra', 'publicas', 'convite', 'aceite', 'entrega', 'botao']) sf.elements[n].value = b.dataset[n].replace(/\\n/g, '\n');
+    atualiza(); document.getElementById('simulador').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+}
 </script>
 </body>
 </html>

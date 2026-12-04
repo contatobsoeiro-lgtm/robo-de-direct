@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Robô de Direct · passo a passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --tinta: #17171C; --tinta-2: #5d5e68; --fundo: #EFF0F3; --papel: #fff; --linha: #e2e3e8;
+  --roxo: #7357E8; --roxo-suave: #e6e0fc; --verde: #1FA855; --verde-suave: #d3f1df; --amarelo: #F5B93A; --amarelo-suave: #fdf0d2;
+  --f: 'Outfit', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 17px/1.6 var(--f); }
+a { color: var(--roxo); text-underline-offset: 3px; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; border-radius: 4px; }
+
+.casca { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; padding: 16px; max-width: 1180px; margin: 0 auto; align-items: start; }
+.lateral { position: sticky; top: 16px; background: var(--papel); border-radius: 22px; padding: 20px 14px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.marca { display: flex; gap: 11px; align-items: center; padding: 0 6px 16px; }
+.selo { width: 38px; height: 38px; border-radius: 12px; background: var(--roxo); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none; }
+.marca strong { display: block; font-size: 16px; line-height: 1.2; }
+.marca small { color: var(--tinta-2); font-size: 12.5px; }
+.lateral nav { display: grid; gap: 1px; }
+.lateral nav b { font-size: 12.5px; color: var(--tinta-2); font-weight: 500; padding: 14px 12px 4px; }
+.lateral nav a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--tinta-2); padding: 7px 12px; border-radius: 10px; font-size: 15px; line-height: 1.3; }
+.lateral nav a span { font-size: 12.5px; font-weight: 600; color: var(--roxo); min-width: 16px; }
+.lateral nav a:hover { background: var(--fundo); color: var(--tinta); }
+.lateral nav a.aqui { background: var(--roxo-suave); color: var(--tinta); font-weight: 500; }
+
+main { min-width: 0; display: grid; gap: 16px; }
+.bloco { background: var(--papel); border-radius: 22px; padding: clamp(22px, 4vw, 40px); scroll-margin-top: 16px; }
+.bloco > * { max-width: 68ch; }
+.bloco > .largo { max-width: none; }
+.bloco h2 { font-size: clamp(24px, 3vw, 30px); margin-bottom: 14px; }
+.bloco h3 { font-size: 19px; margin: 26px 0 8px; }
+.bloco p { margin: 0 0 14px; }
+.bloco ul, .bloco ol { padding-left: 22px; margin: 0 0 14px; }
+.bloco li { margin-bottom: 6px; }
+.passo-num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--roxo); color: #fff; font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+.tempo { color: var(--tinta-2); font-size: 14.5px; margin: -6px 0 18px; }
+
+.abertura { background: var(--tinta); color: #fff; }
+.abertura h1 { font-size: clamp(34px, 5vw, 52px); margin: 8px 0 16px; max-width: 18ch; }
+.abertura p { color: #c9cad3; font-size: 18px; }
+.abertura .fluxo { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 4px; padding: 0; list-style: none; max-width: none; }
+.abertura .fluxo li { background: rgba(255,255,255,.08); border-radius: 99px; padding: 8px 16px; font-size: 15px; margin: 0; }
+.abertura .fluxo li:last-child { background: var(--verde); color: #fff; font-weight: 600; }
+
+.nota { border-radius: 14px; padding: 14px 18px; margin: 18px 0; font-size: 15.5px; }
+.nota b { display: block; margin-bottom: 2px; }
+.nota.dica { background: var(--roxo-suave); }
+.nota.cuidado { background: var(--amarelo-suave); }
+.nota.ok { background: var(--verde-suave); }
+.nota p:last-child { margin-bottom: 0; }
+
+.caminho { background: var(--fundo); border-radius: 12px; padding: 2px 9px; font-size: 15.5px; white-space: nowrap; }
+.copiar { position: relative; background: var(--tinta); color: #fff; border-radius: 14px; padding: 18px 20px; margin: 16px 0; font: 15.5px/1.5 var(--f); }
+.copiar p { margin: 0; padding-right: 88px; }
+.copiar button { position: absolute; top: 12px; right: 12px; border: 0; background: #fff; color: var(--tinta); border-radius: 99px; padding: 7px 14px; font: 600 14px var(--f); cursor: pointer; }
+.copiar button.feito { background: var(--verde); color: #fff; }
+
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; max-width: none; }
+.tres > div { background: var(--fundo); border-radius: 16px; padding: 16px 18px; font-size: 15.5px; }
+.tres > div.melhor { background: var(--roxo-suave); outline: 2px solid var(--roxo); }
+.tres b { display: block; font-size: 16.5px; margin-bottom: 4px; }
+.tres small { display: inline-block; background: var(--roxo); color: #fff; border-radius: 99px; padding: 1px 10px; font-size: 12.5px; margin-bottom: 8px; }
+
+figure { margin: 22px 0; max-width: none; }
+figure img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--linha); }
+figcaption { font-size: 14px; color: var(--tinta-2); margin-top: 8px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 10px 0 0; }
+th { text-align: left; font-weight: 500; color: var(--tinta-2); font-size: 14px; padding: 8px 10px; border-bottom: 1px solid var(--linha); }
+td { padding: 12px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.rolagem { overflow-x: auto; max-width: none; }
+
+.modelos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: none; margin-top: 10px; }
+.modelo { background: var(--fundo); border-radius: 16px; padding: 18px; font-size: 15px; }
+.modelo h3 { margin: 0 0 10px; font-size: 17px; }
+.modelo dl { margin: 0; display: grid; gap: 8px; }
+.modelo dt { font-size: 12.5px; color: var(--tinta-2); font-weight: 500; }
+.modelo dd { margin: 0; }
+.modelo .palavra { display: inline-block; background: var(--roxo); color: #fff; border-radius: 8px; padding: 0 9px; font-weight: 600; }
+
+.checklist { list-style: none; padding: 0 !important; }
+.checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--linha); margin: 0; }
+.checklist li:last-child { border-bottom: 0; }
+.checklist input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--verde); flex: none; }
+.checklist label { cursor: pointer; }
+.checklist input:checked + label { color: var(--tinta-2); text-decoration: line-through; }
+
+.rodape { text-align: center; color: var(--tinta-2); font-size: 14px; padding: 8px 0 24px; }
+
+@media (max-width: 900px) {
+  .casca { grid-template-columns: 1fr; padding: 10px; }
+  .lateral { position: static; max-height: none; }
+  .lateral nav { grid-auto-flow: column; overflow-x: auto; } .lateral nav b { display: none; } .lateral nav a { white-space: nowrap; }
+  .tres, .modelos { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="casca">
+  <aside class="lateral">
+    <div class="marca"><span class="selo">R</span><div><strong>Robô de Direct</strong><small>passo a passo do ClubIA</small></div></div>
+    <nav aria-label="Etapas">
+      <b>Antes</b>
+      <a href="#comeco"><span>·</span>Começa por aqui</a>
+      <a href="#precisa"><span>·</span>O que você precisa</a>
+      <b>Passo a passo</b>
+      <a href="#p1"><span>1</span>Conta profissional</a>
+      <a href="#p2"><span>2</span>Conta no Zernio</a>
+      <a href="#p3"><span>3</span>A chave</a>
+      <a href="#p4"><span>4</span>Instalar a skill</a>
+      <a href="#p5"><span>5</span>A cara do painel</a>
+      <a href="#p6"><span>6</span>Primeira automação</a>
+      <a href="#p7"><span>7</span>Testar de verdade</a>
+      <b>Depois</b>
+      <a href="#modelos"><span>·</span>Modelos de texto</a>
+      <a href="#travou"><span>·</span>Se travar</a>
+      <a href="#checklist"><span>·</span>Checklist final</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="bloco abertura" id="comeco">
+      <h1>Seu robô de direct, com a sua cara 💜</h1>
+      <p>Você vai montar um robô que responde quem comenta no seu post e manda o link no direct sozinho, 24 horas por dia. Sem mensalidade de ferramenta, sem programar nada. O Claude faz a parte chata e você decide o que importa.</p>
+      <ul class="fluxo"><li>Comentou a palavra</li><li>Resposta no comentário</li><li>Convite no direct</li><li>Tocou no botão</li><li>Recebeu o link</li></ul>
+    </section>
+
+    <section class="bloco">
+      <h2>Como isso funciona, em português</h2>
+      <p>São três peças, e cada uma tem um trabalho só:</p>
+      <ul>
+        <li><b>O Zernio</b> é quem conversa com o Instagram, pela API oficial da Meta (o canal autorizado, o mesmo que as ferramentas grandes usam). Ele fica ligado na nuvem e roda o robô o tempo todo.</li>
+        <li><b>O painel</b> é o seu controle remoto: uma tela no seu computador pra criar, ligar e desligar automações e ver os números. Computador desligado? O robô continua trabalhando.</li>
+        <li><b>A skill</b> é o roteiro que o Claude segue com você. Ela pergunta uma coisa por vez e faz a instalação sozinha.</li>
+      </ul>
+      <figure><img src="img/painel-resumo.png" alt="Tela de resumo do painel, com cartões de números e um gráfico do comentário ao clique" loading="lazy"><figcaption>O painel pronto, com números de exemplo. O seu vai ter o nome e as cores da sua marca.</figcaption></figure>
+    </section>
+
+    <section class="bloco" id="precisa">
+      <h2>O que você precisa antes de começar</h2>
+      <ul>
+        <li><b>Claude com acesso ao seu computador</b>: o app do Claude no computador ou o Claude Code. É assim que ele consegue instalar o painel pra você.</li>
+        <li><b>Instagram em conta profissional</b> (Comercial ou Criador de conteúdo). A gente resolve isso no passo 1.</li>
+        <li><b>Uma conta no Zernio</b>. A gente resolve no passo 2.</li>
+        <li><b>Uma ideia do que entregar</b>: um guia, uma aula, um link de agenda, um grupo. Se ainda não tem, o Claude te ajuda a pensar.</li>
+        <li><b>Um segundo perfil</b> (seu ou de uma amiga) pra testar no final. Comentar com a própria conta não dispara o robô.</li>
+      </ul>
+      <div class="nota cuidado"><b>Sobre preço do Zernio</b><p>O Zernio tem uma faixa gratuita e cobra acima de certos limites de contas e mensagens. Esses números mudam, então confira em <a href="https://zernio.com" target="_blank" rel="noopener">zernio.com</a> antes de começar.</p></div>
+    </section>
+
+    <section class="bloco" id="p1">
+      <span class="passo-num">1</span>
+      <h2>Deixar o Instagram em conta profissional</h2>
+      <p class="tempo">2 minutos · grátis</p>
+      <p>Conta pessoal não aceita automação. Se a sua já é Comercial ou Criador de conteúdo, pula pro passo 2.</p>
+      <ol>
+        <li>No app do Instagram, vá no seu perfil e abra o menu (as três linhas).</li>
+        <li>Toque em <b>Configurações e privacidade</b>.</li>
+        <li>Procure <b>Tipo de conta e ferramentas</b> e toque em <b>Mudar para conta profissional</b>.</li>
+        <li>Escolha <b>Criador de conteúdo</b> ou <b>Comercial</b>. Tanto faz pro robô.</li>
+      </ol>
+      <p>Você não perde seguidores, posts nem nada. Só ganha as estatísticas de brinde.</p>
+    </section>
+
+    <section class="bloco" id="p2">
+      <span class="passo-num">2</span>
+      <h2>Criar a conta no Zernio e conectar o Instagram</h2>
+      <p class="tempo">5 minutos</p>
+      <ol>
+        <li>Entre em <a href="https://zernio.com" target="_blank" rel="noopener">zernio.com</a> e crie sua conta.</li>
+        <li>Lá dentro, vá em <b>Connections</b>, depois <b>New Connection</b>, e escolha <b>Instagram</b>.</li>
+        <li>Entre com o login do próprio Instagram. Não precisa de página do Facebook.</li>
+        <li>Na tela de permissões, deixe tudo marcado, principalmente o acesso às <b>mensagens</b>. Sem isso, o robô responde o comentário mas não consegue mandar o direct.</li>
+      </ol>
+      <div class="nota dica"><b>Fica de olho</b><p>Se você conectar o Instagram e também a página do Facebook, o Zernio conta como duas contas. Conecte só o Instagram.</p></div>
+    </section>
+
+    <section class="bloco" id="p3">
+      <span class="passo-num">3</span>
+      <h2>Criar a chave</h2>
+      <p class="tempo">1 minuto</p>
+      <p>A chave é a senha que liga o seu painel à sua conta do Zernio.</p>
+      <ol>
+        <li>No Zernio, vá em <b>Settings</b>, depois <b>API Keys</b>, e clique em <b>Create</b>.</li>
+        <li>Copie a chave e guarde num lugar seguro por enquanto.</li>
+      </ol>
+      <div class="nota cuidado"><b>Não cole a chave na conversa com o Claude</b><p>Você vai colar ela direto na tela do painel, no passo 4. A conversa fica salva no histórico, e chave é igual senha: quanto menos lugares ela passar, melhor. Se colar sem querer, sem pânico: cria outra no Zernio e apaga a antiga.</p></div>
+    </section>
+
+    <section class="bloco" id="p4">
+      <span class="passo-num">4</span>
+      <h2>Instalar a skill e deixar o Claude trabalhar</h2>
+      <p class="tempo">10 minutos, quase todos do Claude</p>
+      <p>Abra o Claude no computador e cole este pedido:</p>
+      <div class="copiar"><p id="pedido">Instala a skill que está em github.com/contatobsoeiro-lgtm/robo-de-direct, na pasta skills/maquina-de-leads, e depois roda ela comigo.</p><button type="button" data-copiar="pedido">Copiar</button></div>
+      <p>A partir daqui o Claude conduz. Ele vai:</p>
+      <ol>
+        <li>Te perguntar o que você vende e o que vai entregar no direct.</li>
+        <li>Conferir se o seu computador tem o Node (o motorzinho que faz o painel rodar) e instalar se faltar.</li>
+        <li>Criar uma pasta chamada <span class="caminho">meu-painel</span> com o painel dentro.</li>
+        <li>Abrir o painel no navegador, na tela <b>Conexão</b>.</li>
+      </ol>
+      <p>Na tela Conexão, cole a chave do passo 3, clique em <b>Testar e buscar contas</b> e depois em <b>Usar esta conta</b>. Apareceu "Pronto! Painel conectado."? Deu certo.</p>
+      <div class="nota dica"><b>Se o Claude pedir permissão</b><p>Ele vai pedir pra criar pastas e rodar comandos no seu computador. É assim que ele instala. Pode liberar.</p></div>
+    </section>
+
+    <section class="bloco" id="p5">
+      <span class="passo-num">5</span>
+      <h2>Dar a cara da sua marca</h2>
+      <p class="tempo">5 minutos</p>
+      <p>O Claude vai te perguntar, uma coisa por vez:</p>
+      <ul>
+        <li><b>O nome do painel</b>. Só você vê, então pode ser "Direct da Clínica", "Robô da Ju", o que quiser.</li>
+        <li><b>O logo</b>, se tiver. Arrasta o arquivo na conversa.</li>
+        <li><b>As cores da marca</b>. Pode mandar o código, o nome da cor ou dizer "pega do meu site".</li>
+        <li><b>A fonte</b>, se tiver uma. Se não souber, ele sugere.</li>
+      </ul>
+      <p>Ele mostra o painel com números de exemplo e ajusta até você gostar. Nada é enviado pro Instagram nessa hora.</p>
+    </section>
+
+    <section class="bloco" id="p6">
+      <span class="passo-num">6</span>
+      <h2>Criar a primeira automação</h2>
+      <p class="tempo">10 minutos</p>
+      <p>No painel, vá em <b>Automações</b> e clique em <b>Nova automação</b>. O Claude dita os textos com você, e você cola.</p>
+      <figure><img src="img/painel-nova-automacao.png" alt="Formulário de nova automação no painel, com as três formas de entrega" loading="lazy"><figcaption>A tela de criar automação.</figcaption></figure>
+      <h3>Os campos</h3>
+      <ul>
+        <li><b>Palavra-chave</b>: curta, fácil de digitar e que ninguém escreve sem querer. GUIA, AULA, AGENDA. "Sim" e "quero" pegam comentário demais.</li>
+        <li><b>Respostas públicas</b>: de 3 a 6, todas diferentes. Resposta igual pra todo mundo parece robô (mesmo sendo 😅) e o Instagram não gosta.</li>
+        <li><b>Mensagem que entrega</b> e o <b>link</b>, com o texto do botão (até 20 caracteres).</li>
+      </ul>
+      <h3>Como a mensagem chega</h3>
+      <div class="tres">
+        <div class="melhor"><small>recomendado</small><b>Com botão de aceite</b>A pessoa recebe um convite com um botão. Tocou, recebe o link. Como ela interagiu, o Instagram entrega melhor.</div>
+        <div><b>Só para seguidores</b>Quem não segue recebe primeiro o pedido pra seguir, com um botão pra confirmar. Bom pra crescer.</div>
+        <div><b>Direto, sem botão</b>Manda o link de primeira. Mais simples, mas chega menos.</div>
+      </div>
+      <p>Por que o botão existe? O Instagram só revela se a pessoa te segue depois que ela toca num botão ou manda mensagem. E mensagem que a pessoa aceitou tem muito mais chance de chegar.</p>
+      <div class="nota dica"><b>Salve desligada primeiro</b><p>Clique em <b>Salvar desligada</b>, releia tudo com calma e só então ligue no botãozinho da lista.</p></div>
+      <div class="nota cuidado"><b>Ligue antes de postar</b><p>O robô só responde comentários feitos depois que a automação está ligada. Se você postar antes, os primeiros comentários, que são os mais quentes, ficam sem resposta.</p></div>
+    </section>
+
+    <section class="bloco" id="p7">
+      <span class="passo-num">7</span>
+      <h2>Testar de verdade</h2>
+      <p class="tempo">5 minutos</p>
+      <ol>
+        <li>Comente a palavra no post <b>com outro perfil</b> (o seu secundário ou o de uma amiga).</li>
+        <li>Em segundos, confira: a resposta pública no comentário e o convite no direct do outro perfil.</li>
+        <li>Toque no botão do convite. Chegou a mensagem com o link? 🎉</li>
+        <li>Se escolheu "só para seguidores", teste também com um perfil que ainda não te segue.</li>
+      </ol>
+      <p>No painel, em <b>Automações</b>, clique em <b>Histórico</b>. Lá aparece cada pessoa e o que aconteceu:</p>
+      <div class="rolagem"><table>
+        <thead><tr><th>Resultado</th><th>O que significa</th></tr></thead>
+        <tbody>
+          <tr><td><b>entregue</b></td><td>Chegou. Missão cumprida.</td></tr>
+          <tr><td><b>esperando o toque no botão</b></td><td>O convite foi, falta a pessoa tocar. Normal.</td></tr>
+          <tr><td><b>pulada</b></td><td>A pessoa já tinha recebido antes, ou não passou na regra. O motivo aparece embaixo.</td></tr>
+          <tr><td><b>falhou</b></td><td>Não chegou. O motivo aparece embaixo, e a seção <a href="#travou">Se travar</a> explica.</td></tr>
+        </tbody>
+      </table></div>
+      <figure><img src="img/painel-automacoes.png" alt="Lista de automações no painel com botão de ligar e números de cada uma" loading="lazy"><figcaption>A lista de automações, com o botão de ligar e desligar.</figcaption></figure>
+      <div class="nota ok"><b>Pronto!</b><p>A partir de agora roda sozinho, mesmo com o computador desligado. Pra mexer, é só abrir o Claude e pedir: "abre meu painel".</p></div>
+    </section>
+
+    <section class="bloco" id="modelos">
+      <h2>Modelos de texto pra adaptar</h2>
+      <p>Ponto de partida, não pra copiar igual. Peça pro Claude reescrever no seu jeito de falar.</p>
+      <div class="modelos">
+        <div class="modelo"><h3>Nutricionista</h3><dl>
+          <dt>Palavra</dt><dd><span class="palavra">GUIA</span></dd>
+          <dt>Convite</dt><dd>"Oi! Vi que você quer o guia 💚 Posso te mandar por aqui?" · botão: Quero o guia</dd>
+          <dt>Entrega</dt><dd>"Aqui está! Salva pra consultar na hora de montar a semana." · botão: Abrir o guia</dd></dl></div>
+        <div class="modelo"><h3>Psicóloga</h3><dl>
+          <dt>Palavra</dt><dd><span class="palavra">CONVERSA</span></dd>
+          <dt>Convite</dt><dd>"Oi! Que bom que você chegou até aqui. Posso te enviar como funciona o atendimento?" · botão: Pode enviar</dd>
+          <dt>Entrega</dt><dd>"Aqui tem tudo explicado, com calma." · botão: Ler agora</dd></dl></div>
+        <div class="modelo"><h3>Médica ou clínica</h3><dl>
+          <dt>Palavra</dt><dd><span class="palavra">AGENDA</span></dd>
+          <dt>Convite</dt><dd>"Oi! Quer ver os horários disponíveis?" · botão: Ver horários</dd>
+          <dt>Entrega</dt><dd>"É só escolher o melhor dia pra você." · botão: Agendar</dd></dl></div>
+        <div class="modelo"><h3>Mentora ou infoprodutora</h3><dl>
+          <dt>Palavra</dt><dd><span class="palavra">QUERO</span></dd>
+          <dt>Convite</dt><dd>"Oi! Vi seu comentário 💜 Posso te mandar o link por aqui?" · botão: Quero receber</dd>
+          <dt>Entrega</dt><dd>"Prontinho, é só entrar." · botão: Entrar no grupo</dd></dl></div>
+      </div>
+      <h3>Pedidos prontos pro Claude</h3>
+      <ul>
+        <li>"Abre meu painel."</li>
+        <li>"Escreve as respostas públicas da automação GUIA no meu jeito de falar."</li>
+        <li>"Muda a cor do painel pra combinar com o meu logo novo."</li>
+        <li>"Por que a pessoa @fulana não recebeu a mensagem?"</li>
+      </ul>
+    </section>
+
+    <section class="bloco" id="travou">
+      <h2>Se travar</h2>
+      <p>Respira. Quase sempre é um destes. Resolve na ordem:</p>
+      <div class="rolagem"><table>
+        <thead><tr><th>O que aconteceu</th><th>O que fazer</th></tr></thead>
+        <tbody>
+          <tr><td>"O Zernio não reconheceu a chave"</td><td>A chave foi copiada pela metade. Crie outra no Zernio e cole de novo na tela Conexão.</td></tr>
+          <tr><td>"Não achei nenhum Instagram conectado"</td><td>Confira se a conta é profissional (passo 1) e se está conectada no Zernio (passo 2).</td></tr>
+          <tr><td>Comentei e nada aconteceu</td><td>Três suspeitos: a automação está desligada, o comentário foi feito antes de ligar, ou você comentou com a própria conta. Comente de novo, com outro perfil.</td></tr>
+          <tr><td>Resposta no comentário saiu, direct não chegou</td><td>O acesso às mensagens não foi liberado. Reconecte o Instagram no Zernio aceitando tudo.</td></tr>
+          <tr><td>Muita gente "esperando o toque"</td><td>O convite não convenceu. Reescreva o convite e o texto do botão deixando claro o que a pessoa ganha.</td></tr>
+          <tr><td>Duas automações com a mesma palavra</td><td>Elas disputam o mesmo comentário. Desligue uma ou troque a palavra.</td></tr>
+          <tr><td>O painel não abre</td><td>Peça pro Claude: "abre meu painel". Ele confere o que faltou.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Ainda travado? Manda a dúvida no grupo do ClubIA, com print da tela.</p>
+    </section>
+
+    <section class="bloco" id="checklist">
+      <h2>Checklist final</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Instagram em conta profissional</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Instagram conectado no Zernio, com mensagens liberadas</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Painel aberto e conectado ("Pronto! Painel conectado.")</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Painel com o nome e as cores da minha marca</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Primeira automação criada, com 3 respostas públicas diferentes</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">Testei com outro perfil e o link chegou</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7">Automação ligada ANTES de postar</label></li>
+      </ul>
+      <div class="nota ok"><b>Agora é postar 💜</b><p>Coloque a palavra-chave na legenda e no texto do vídeo: "comenta GUIA que eu te mando". Quanto mais claro, mais gente comenta certo.</p></div>
+    </section>
+
+    <p class="rodape">Material do ClubIA · Robô de Direct</p>
+  </main>
+</div>
+<script>
+document.querySelectorAll('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {
+  const texto = document.getElementById(b.dataset.copiar).textContent;
+  try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado!'; b.classList.add('feito'); setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('feito'); }, 2000); }
+  catch { b.textContent = 'Selecione e copie'; }
+}));
+const marcas = document.querySelectorAll('.checklist input');
+try { const salvo = JSON.parse(localStorage.getItem('robo-checklist') || '{}'); marcas.forEach((c) => (c.checked = Boolean(salvo[c.id]))); } catch {}
+marcas.forEach((c) => c.addEventListener('change', () => { try { localStorage.setItem('robo-checklist', JSON.stringify(Object.fromEntries([...marcas].map((x) => [x.id, x.checked])))); } catch {} }));
+const links = [...document.querySelectorAll('.lateral nav a')];
+const alvo = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+const io = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { links.forEach((a) => a.classList.remove('aqui')); alvo.get(i.target.id)?.classList.add('aqui'); } }), { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+</script>
+</body>
+</html>

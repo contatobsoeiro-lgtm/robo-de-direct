@@ -140,6 +140,25 @@ ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: gr
 .usar:hover { background: var(--roxo); color: #fff; }
 @media (max-width: 900px) { .campo, .sim-grade { grid-template-columns: 1fr; } .celular { position: static; max-width: 320px; } }
 
+/* passo 7: cena do instagram */
+.ig { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 6px; }
+.ig-rot { font-size: 13px; color: var(--tinta-2); margin-bottom: 6px; font-weight: 500; }
+.ig-tela { background: #101114; color: #f2f2f4; border-radius: 22px; padding: 18px 16px; display: grid; gap: 14px; align-content: start; flex: 1; font-size: 14.5px; line-height: 1.4; }
+.ig-col { display: flex; flex-direction: column; }
+.ig-com { display: flex; gap: 10px; }
+.ig-com.resp { margin-left: 34px; }
+.ig-com b { font-weight: 600; } .ig-com i { font-style: normal; color: #8e8f98; font-size: 12.5px; }
+.ig-com p { margin: 2px 0 4px; } .ig-com small { color: #8e8f98; font-size: 12.5px; font-weight: 600; }
+.ig-av { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+.ig-av.a { background: linear-gradient(135deg, #f5b93a, #e0457b); } .ig-av.v { background: var(--roxo); }
+.ig-aviso { text-align: center; color: #a3a4ad; font-size: 12.5px; margin: 0; }
+.ig-aviso b { color: #c9cad3; }
+.ig-bolha { border: 1px solid #2c2d33; border-radius: 20px; padding: 12px; max-width: 92%; }
+.ig-bolha p { margin: 0 0 10px; }
+.ig-bt { display: block; background: #2a2b31; border-radius: 10px; padding: 9px; text-align: center; font-weight: 600; }
+.ig-eu { justify-self: end; background: #2a2b31; border-radius: 18px; padding: 9px 14px; }
+@media (max-width: 900px) { .ig { grid-template-columns: 1fr; } }
+
 @media (max-width: 900px) {
   .casca { grid-template-columns: 1fr; padding: 10px; }
   .lateral { position: static; max-height: none; }
@@ -366,6 +385,26 @@ Olha o direct, já te respondi</textarea></label>
         <li>Toque no botão do convite. Chegou a mensagem com o link? 🎉</li>
         <li>Se escolheu "só para seguidores", teste também com um perfil que ainda não te segue.</li>
       </ol>
+      <h3>Assim fica no celular de quem comentou</h3>
+      <div class="ig largo" aria-label="Exemplo do robô funcionando no Instagram">
+        <div class="ig-col">
+          <div class="ig-rot">No post</div>
+          <div class="ig-tela">
+            <div class="ig-com"><span class="ig-av a"></span><div><b>ana.cliente</b> <i>2 min</i><p>GUIA</p><small>Responder</small></div></div>
+            <div class="ig-com resp"><span class="ig-av v"></span><div><b>sua.marca</b> <i>2 min · Autor</i><p>Te chamei no direct, ana.cliente 💜 Lá te mando o guia!</p><small>Responder</small></div></div>
+          </div>
+        </div>
+        <div class="ig-col">
+          <div class="ig-rot">No direct da pessoa</div>
+          <div class="ig-tela">
+            <p class="ig-aviso">sua.marca enviou uma mensagem para você sobre um comentário que você fez no post. <b>Ver post</b></p>
+            <div class="ig-bolha"><p>Oi, ana.cliente! Que bom que você comentou 💜 Toca no botão aqui embaixo que eu já te mando o guia 👇</p><span class="ig-bt">Quero o guia</span></div>
+            <div class="ig-eu">Quero o guia</div>
+            <div class="ig-bolha"><p>Pronto! 🙌 Aqui está o seu guia. Salva pra consultar na hora de montar a semana 👇</p><span class="ig-bt">Abrir o guia</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="dica">Exemplo com nomes fictícios. É exatamente esse caminho que o seu robô faz, com os seus textos.</p>
       <p>No painel, em <b>Automações</b>, clique em <b>Histórico</b>. Lá aparece cada pessoa e o que aconteceu:</p>
       <div class="rolagem"><table>
         <thead><tr><th>Resultado</th><th>O que significa</th></tr></thead>

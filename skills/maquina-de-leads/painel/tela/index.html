@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel de leads</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="casca">
+  <aside class="lateral">
+    <div class="marca"><span class="selo" id="selo"></span><div><strong id="nomeMarca">Painel de leads</strong><small id="slogan"></small></div></div>
+    <div class="conta" id="conta"></div>
+    <nav id="abas" aria-label="Seções">
+      <button data-aba="resumo"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Resumo</button>
+      <button data-aba="robos"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></svg>Automações</button>
+      <button data-aba="funis" data-extra hidden><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Pedir WhatsApp</button>
+      <button data-aba="leads" data-extra hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Leads</button>
+      <button data-aba="conexao"><svg viewBox="0 0 24 24"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg>Conexão</button>
+    </nav>
+    <div class="aviso-lateral" id="avisoLateral" hidden></div>
+  </aside>
+  <div class="conteudo">
+    <div class="faixa-demo" id="faixaDemo" hidden>Modo demonstração: os números são de exemplo. Nada é enviado para o Instagram.</div>
+    <main id="palco" tabindex="-1"></main>
+  </div>
+</div>
+<div id="janela"></div>
+<div id="recado" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

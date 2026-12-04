@@ -1,0 +1,14 @@
+{
+  "nome": "Meu Painel",
+  "slogan": "comentou, recebeu no direct",
+  "cores": {
+    "escura": "#17171C",
+    "principal": "#7357E8",
+    "apoio": "#F5B93A",
+    "clara": "#EFF0F3"
+  },
+  "fontesGoogle": "family=Outfit:wght@400;500;600;700&display=swap",
+  "fonteTitulo": "'Outfit', 'Avenir Next', 'Segoe UI', sans-serif",
+  "fonteTexto": "'Outfit', -apple-system, 'Segoe UI', Roboto, sans-serif",
+  "captarWhatsapp": false
+}

@@ -1,0 +1,1 @@
+{ "name": "painel-de-leads", "private": true, "type": "module", "scripts": { "start": "node servidor.mjs", "demo": "node servidor.mjs --demo" } }

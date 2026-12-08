@@ -185,6 +185,8 @@ async function telaNovoRobo() {
     <label class="rotulo" for="rPublicas">Respostas públicas no comentário</label><textarea id="rPublicas" rows="4">Te chamei no direct 💜
 Acabei de te mandar mensagem!
 Corre no direct que já te respondi</textarea><p class="dica">Uma por linha, de 3 a 6, todas diferentes.</p>
+    <div class="duas"><div><label class="rotulo" for="rBloqueadas">Palavras bloqueadas</label><input type="text" id="rBloqueadas" placeholder="golpe, não quero, quanto custa"><p class="dica">Opcional. Comentário com uma delas nunca recebe a mensagem, mesmo tendo a palavra-chave. Separe por vírgula.</p></div>
+    <div><label class="rotulo" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="rErros" checked style="width:auto"> Entender quem digita errado</label><p class="dica">Com isso, "qeuro" e "giua" também contam. Vale para palavras de 4 letras ou mais.</p></div></div>
     <fieldset class="escolha"><legend class="rotulo">Como a mensagem chega</legend>
       <label><input type="radio" name="rEntrega" value="toque" checked><span><b>Com botão de aceite</b>A pessoa recebe um convite com um botão. Tocou, recebe o link. É o caminho mais seguro para a mensagem chegar.</span></label>
       <label><input type="radio" name="rEntrega" value="seguidores"><span><b>Só para seguidores</b>Quem não segue recebe o pedido para seguir e um botão para confirmar. Bom para crescer.</span></label>
@@ -204,7 +206,7 @@ Posso te mandar o material por aqui?</textarea></div>
   f.onsubmit = async (e) => {
     e.preventDefault(); const v = (id) => el(id).value, botoes = f.querySelectorAll('button[type=submit]'); botoes.forEach((b) => (b.disabled = true));
     try {
-      const r = await pedir('POST', '/robos', { nome: v('#rNome'), palavras: v('#rPalavras'), respostasPublicas: v('#rPublicas'), entrega: f.rEntrega.value, convite: v('#rConvite'), rotuloAceite: v('#rAceite'), naoSegue: v('#rNaoSegue'), mensagem: v('#rMensagem'), linkBotao: v('#rLink'), textoBotao: v('#rBotao'), ligar: e.submitter?.dataset.ligar === '1' });
+      const r = await pedir('POST', '/robos', { nome: v('#rNome'), palavras: v('#rPalavras'), respostasPublicas: v('#rPublicas'), bloqueadas: v('#rBloqueadas'), digitaErrado: el('#rErros').checked, entrega: f.rEntrega.value, convite: v('#rConvite'), rotuloAceite: v('#rAceite'), naoSegue: v('#rNaoSegue'), mensagem: v('#rMensagem'), linkBotao: v('#rLink'), textoBotao: v('#rBotao'), ligar: e.submitter?.dataset.ligar === '1' });
       estado.robos = null; ir('robos'); recado(r.aviso || (r.ligado ? 'Automação no ar. Vale para os comentários feitos a partir de agora.' : 'Automação salva, desligada.'));
     } catch (err) { el('#rErro').innerHTML = erroHtml(err); botoes.forEach((b) => (b.disabled = false)); }
   };

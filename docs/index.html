@@ -181,7 +181,7 @@ ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: gr
       <a href="#p2"><span>2</span>Conta no Zernio</a>
       <a href="#p3"><span>3</span>A chave</a>
       <a href="#p4"><span>4</span>Instalar a skill</a>
-      <a href="#p5"><span>5</span>A cara do painel</a>
+      <a href="#p5"><span>5</span>Marca e conexão</a>
       <a href="#p6"><span>6</span>Primeira automação</a>
       <a href="#p7"><span>7</span>Testar de verdade</a>
       <b>Depois</b>
@@ -241,10 +241,12 @@ ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: gr
       <p class="tempo">5 minutos</p>
       <ol>
         <li>Entre em <a href="https://zernio.com" target="_blank" rel="noopener">zernio.com</a> e crie sua conta.</li>
-        <li>Lá dentro, vá em <b>Connections</b>, depois <b>New Connection</b>, e escolha <b>Instagram</b>.</li>
+        <li>No menu da esquerda, clique em <b>Connections</b>. Lá em cima à direita, clique no botão laranja <b>New connection</b>. Na lista que abre, clique em <b>Connect</b> na linha do <b>Instagram</b>.</li>
         <li>Entre com o login do próprio Instagram. Não precisa de página do Facebook.</li>
         <li>Na tela de permissões, deixe tudo marcado, principalmente o acesso às <b>mensagens</b>. Sem isso, o robô responde o comentário mas não consegue mandar o direct.</li>
       </ol>
+      <figure><img src="img/zernio-1-nova-conexao.jpg" alt="Tela Connections do Zernio com o painel New connection aberto e o Instagram marcado" loading="lazy"><figcaption>Connections, no menu da esquerda, e Connect na linha do Instagram.</figcaption></figure>
+      <figure><img src="img/zernio-2-conectado.jpg" alt="Conta do Instagram aparecendo como Connected no Zernio" loading="lazy"><figcaption>Deu certo quando a sua conta aparece na lista com <b>Connected</b>.</figcaption></figure>
       <div class="nota dica"><b>Fica de olho</b><p>Se você conectar o Instagram e também a página do Facebook, o Zernio conta como duas contas. Conecte só o Instagram.</p></div>
     </section>
 
@@ -254,10 +256,15 @@ ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: gr
       <p class="tempo">1 minuto</p>
       <p>A chave é a senha que liga o seu painel à sua conta do Zernio.</p>
       <ol>
-        <li>No Zernio, vá em <b>Settings</b>, depois <b>API Keys</b>, e clique em <b>Create</b>.</li>
-        <li>Copie a chave e guarde num lugar seguro por enquanto.</li>
+        <li>Na tela inicial do Zernio (Home), clique em <b>Manage keys</b>, no quadro da direita. Se não achar, abra direto <a href="https://zernio.com/dashboard/api-keys" target="_blank" rel="noopener">zernio.com/dashboard/api-keys</a>.</li>
+        <li>Clique no botão laranja <b>Create key</b>, lá em cima à direita.</li>
+        <li>Em <b>Key name</b>, escreva <span class="caminho">meu-painel</span>. Deixe <b>Read and write</b> marcado e clique em <b>Create key</b>, lá embaixo.</li>
+        <li>Copie a chave assim que ela aparecer e guarde num lugar seguro (as notas do celular servem) até o passo 5.</li>
       </ol>
-      <div class="nota cuidado"><b>Não cole a chave na conversa com o Claude</b><p>Você vai colar ela direto na tela do painel, no passo 4. A conversa fica salva no histórico, e chave é igual senha: quanto menos lugares ela passar, melhor. Se colar sem querer, sem pânico: cria outra no Zernio e apaga a antiga.</p></div>
+      <figure><img src="img/zernio-3-manage-keys.jpg" alt="Tela inicial do Zernio com o botão Manage keys marcado" loading="lazy"><figcaption>Manage keys, na tela inicial.</figcaption></figure>
+      <figure><img src="img/zernio-4-create-key.jpg" alt="Tela API Keys com o botão Create key marcado" loading="lazy"><figcaption>Create key, lá em cima à direita.</figcaption></figure>
+      <figure><img src="img/zernio-5-nova-chave.jpg" alt="Formulário New API key com nome, permissão e botão Create key marcados" loading="lazy" style="max-width:420px"><figcaption>Nome, Read and write e Create key.</figcaption></figure>
+      <div class="nota cuidado"><b>Não cole a chave na conversa com o Claude</b><p>Você vai colar ela direto na tela do painel, no passo 5. A conversa fica salva no histórico, e chave é igual senha: quanto menos lugares ela passar, melhor. Se colar sem querer, sem pânico: cria outra no Zernio e apaga a antiga.</p></div>
     </section>
 
     <section class="bloco" id="p4">
@@ -266,20 +273,19 @@ ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: gr
       <p class="tempo">10 minutos, quase todos do Claude</p>
       <p>Abra o Claude no computador e cole este pedido:</p>
       <div class="copiar"><p id="pedido">Instala a skill que está em github.com/contatobsoeiro-lgtm/robo-de-direct, na pasta skills/maquina-de-leads, e depois roda ela comigo.</p><button type="button" data-copiar="pedido">Copiar</button></div>
-      <p>A partir daqui o Claude conduz. Ele vai:</p>
+      <p>A partir daqui o Claude conduz, uma pergunta por vez. Ele vai:</p>
       <ol>
-        <li>Te perguntar o que você vende e o que vai entregar no direct.</li>
+        <li>Te perguntar o que você vende e o que vai entregar no direct (um guia, uma aula, um link de agenda, um grupo). Chegue com isso pensado: tem ideias por profissão nos <a href="#modelos">modelos</a>.</li>
         <li>Conferir se o seu computador tem o Node (o motorzinho que faz o painel rodar) e instalar se faltar.</li>
-        <li>Criar uma pasta chamada <span class="caminho">meu-painel</span> com o painel dentro.</li>
-        <li>Abrir o painel no navegador, na tela <b>Conexão</b>.</li>
+        <li>Seguir pras perguntas da sua marca, que estão no passo 5.</li>
       </ol>
-      <p>Na tela Conexão, cole a chave do passo 3, clique em <b>Testar e buscar contas</b> e depois em <b>Usar esta conta</b>. Apareceu "Pronto! Painel conectado."? Deu certo.</p>
+      <p>Funciona no Mac e no Windows. O Claude percebe qual é o seu e faz do jeito certo.</p>
       <div class="nota dica"><b>Se o Claude pedir permissão</b><p>Ele vai pedir pra criar pastas e rodar comandos no seu computador. É assim que ele instala. Pode liberar.</p></div>
     </section>
 
     <section class="bloco" id="p5">
       <span class="passo-num">5</span>
-      <h2>Dar a cara da sua marca</h2>
+      <h2>Dar a cara da sua marca e conectar</h2>
       <p class="tempo">5 minutos</p>
       <p>O Claude vai te perguntar, uma coisa por vez:</p>
       <ul>
@@ -289,6 +295,7 @@ ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: gr
         <li><b>A fonte</b>, se tiver uma. Se não souber, ele sugere.</li>
       </ul>
       <p>Ele mostra o painel com números de exemplo e ajusta até você gostar. Nada é enviado pro Instagram nessa hora.</p>
+      <p>Quando você aprovar o visual, ele cria a pasta <span class="caminho">meu-painel</span> e abre o painel no navegador, na tela <b>Conexão</b>. Cole ali a chave do passo 3, clique em <b>Testar e buscar contas</b> e depois em <b>Usar esta conta</b>. Apareceu "Pronto! Painel conectado."? Deu certo. 🎉</p>
     </section>
 
     <section class="bloco" id="p6">
@@ -311,6 +318,12 @@ ol.campos { list-style: none; padding: 0 !important; margin: 22px 0; display: gr
           <div class="campo-txt"><h3><span class="bola">2</span>Respostas públicas</h3>
             <p>O que aparece respondendo o comentário, pra todo mundo ver. <b>Uma por linha, de 3 a 6, todas diferentes</b>: o painel sorteia.</p>
             <p class="erro">❌ Resposta igual pra todo mundo parece robô (mesmo sendo 😅) e o Instagram não gosta.</p></div>
+        </li>
+        <li class="campo">
+          <div class="campo-img"><img src="img/campo-2b-bloqueadas.png" alt="Campos Palavras bloqueadas e Entender quem digita errado" loading="lazy"></div>
+          <div class="campo-txt"><h3><span class="bola">+</span>Palavras bloqueadas e erro de digitação</h3>
+            <p><b>Palavras bloqueadas:</b> opcional. Quem comenta uma delas nunca recebe a mensagem, mesmo escrevendo a palavra-chave. <i class="ex">golpe, não quero</i></p>
+            <p><b>Entender quem digita errado:</b> deixe marcado. Assim "giua" e "qeuro" também contam. Vale pra palavras de 4 letras ou mais.</p></div>
         </li>
         <li class="campo">
           <div class="campo-img"><img src="img/campo-3-entrega.png" alt="Opções de como a mensagem chega" loading="lazy"></div>

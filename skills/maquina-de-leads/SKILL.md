@@ -42,7 +42,7 @@ Pergunte uma por vez:
 
 1. **O Instagram é conta profissional?** Conta pessoal não aceita automação. Mudar é gratuito, nas configurações do app.
 2. **Tem conta no Zernio com esse Instagram conectado?** Se não: criar em zernio.com e conectar em Connections > New Connection > Instagram, aceitando o acesso a mensagens.
-3. **A chave.** Em Settings > API Keys > Create. Peça para ela **não colar no chat**: vai colar na tela do painel. Se colar mesmo assim, use e recomende trocar a chave depois.
+3. **A chave.** Na Home do Zernio, Manage keys > Create key (ou direto em zernio.com/dashboard/api-keys), nome "meu-painel", Read and write. Peça para ela **não colar no chat**: vai colar na tela do painel. Se colar mesmo assim, use e recomende trocar a chave depois.
 
 Sozinho: confira `node -v` (18 ou mais novo). Se faltar, instale e conte em uma frase o que é.
 
@@ -90,6 +90,8 @@ Explique as três formas de entrega em uma frase cada e recomende a primeira:
 - **Direto, sem botão**: manda o link de primeira.
 
 Regras dos textos: de 3 a 6 respostas públicas diferentes; botões com até 20 caracteres; link começando com https.
+
+Dois campos extras: **Palavras bloqueadas** (opcional; comentário com uma delas nunca dispara, sugira "golpe" e "não quero") e **Entender quem digita errado** (deixe marcado; pega erros de uma letra em palavras de 4 ou mais).
 
 Primeiro clique em **Salvar desligada** e releia tudo com ela. Só então ligue. Avise: só valem comentários feitos **depois** de ligada.
 

@@ -109,7 +109,7 @@ export function montarRobo(c) {
   const lista = (v, sep) => (Array.isArray(v) ? v : String(v || '').split(sep)).map(limpo).filter(Boolean);
   const r = { nome: limpo(c?.nome), palavras: lista(c?.palavras, ',').slice(0, 10), publicas: lista(c?.respostasPublicas, '\n').slice(0, 6),
     entrega: ['toque', 'seguidores', 'direto'].includes(c?.entrega) ? c.entrega : 'toque', convite: limpo(c?.convite), rotuloAceite: limpo(c?.rotuloAceite),
-    naoSegue: limpo(c?.naoSegue), mensagem: limpo(c?.mensagem), link: limpo(c?.linkBotao), textoBotao: limpo(c?.textoBotao) };
+    bloqueadas: lista(c?.bloqueadas, ',').slice(0, 20), digitaErrado: c?.digitaErrado !== false, naoSegue: limpo(c?.naoSegue), mensagem: limpo(c?.mensagem), link: limpo(c?.linkBotao), textoBotao: limpo(c?.textoBotao) };
   if (!r.nome) erros.push('Dê um nome à automação.');
   if (!r.palavras.length) erros.push('Coloque pelo menos uma palavra-chave.');
   if (r.publicas.length < 3) erros.push('Escreva pelo menos 3 respostas públicas diferentes (uma por linha).');
@@ -123,7 +123,7 @@ export function montarRobo(c) {
     if (!r.rotuloAceite || r.rotuloAceite.length > 20) erros.push('O botão de aceite é obrigatório e tem até 20 caracteres.');
   }
   if (r.entrega === 'seguidores' && !r.naoSegue) erros.push('Escreva o que dizer para quem ainda não segue.');
-  const corpo = { name: r.nome, trigger: 'comment', keywords: r.palavras, matchMode: 'contains', dmMessage: r.mensagem,
+  const corpo = { name: r.nome, trigger: 'comment', keywords: r.palavras, matchMode: r.digitaErrado ? 'word' : 'contains', typoTolerance: r.digitaErrado, excludeKeywords: r.bloqueadas, dmMessage: r.mensagem,
     commentReply: r.publicas[0], commentReplyVariations: r.publicas.slice(1), isActive: Boolean(c?.ligar) };
   if (r.link) corpo.buttons = [{ type: 'url', title: r.textoBotao, url: r.link }];
   if (r.entrega === 'toque') { corpo.audience = { tapToUnlock: true }; corpo.followGate = { message: r.convite, buttonLabel: r.rotuloAceite }; }

@@ -411,7 +411,7 @@ async function telaConexao() {
   const s = estado.sit;
   el('#palco').innerHTML = `<div class="cabeca"><div><h1>Conexão</h1><p>${s.conectado ? `Ligado ao Instagram <b>@${limpa(s.usuario || '')}</b>.` : 'Falta ligar o painel à sua conta do Zernio.'}</p></div></div>
   <div class="caixa"><label class="rotulo" for="chave" style="margin-top:0">Chave do Zernio</label><input type="password" id="chave" autocomplete="off" placeholder="${s.conectado ? 'Já tem uma chave salva. Cole outra só se quiser trocar.' : 'Cole a chave aqui'}">
-    <p class="dica">No Zernio: Settings > API Keys > Create. A chave fica guardada só neste computador, no arquivo .env da pasta do painel.</p>
+    <p class="dica">No Zernio: Home > Manage keys > Create key. A chave fica guardada só neste computador, no arquivo .env da pasta do painel.</p>
     <div class="rodape-form" style="justify-content:flex-start"><button class="bt forte" id="testa">Testar e buscar contas</button></div><div id="contas"></div></div>`;
   el('#testa').onclick = async () => {
     const chave = el('#chave').value.trim(), alvo = el('#contas'); alvo.innerHTML = '<p class="dica">Conferindo...</p>';

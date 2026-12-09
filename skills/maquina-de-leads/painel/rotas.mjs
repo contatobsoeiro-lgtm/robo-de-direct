@@ -55,7 +55,7 @@ function cliente(chave) {
 }
 function traduzir(status, j) {
   const original = j?.error?.message || j?.error || j?.message || '';
-  if (status === 401) return 'O Zernio não reconheceu a chave. Crie uma nova em Settings > API Keys e conecte de novo.';
+  if (status === 401) return 'O Zernio não reconheceu a chave. Crie uma nova em Home > Manage keys > Create key e conecte de novo.';
   if (status === 402) return 'O Zernio pediu um cartão cadastrado para continuar (passou do limite grátis).';
   if (status === 429) return 'Muitos pedidos seguidos. Espere um minuto e tente de novo.';
   if (status >= 500) return 'O Zernio está fora do ar no momento. Tente de novo em alguns minutos.';
